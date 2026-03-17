@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ghost Net Fishing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --ocean-dark: #020617;
+            --ocean-mid: #0f2a44;
+            --ocean-light: #0ea5e9;
+
+            --accent: #14b8a6;
+
+            --text-main: #ffffff;
+            --text-sub: #cbd5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(2,6,23,0.85),
+                    rgba(15,42,68,0.85),
+                    rgba(14,165,233,0.25)
+                ),
+                url("/img/net.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero {
+            max-width: 760px;
+            padding: 2.5rem;
+            text-align: center;
+
+            backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 6vw, 4.8rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        p.subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-sub);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            min-width: 170px;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                #2dd4bf,
+                #14b8a6
+            );
+            color: #022c22;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(20,184,166,0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid rgba(255,255,255,0.6);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1.8rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>Ghost Net Fishing</h1>
+
+    <p class="subtitle">
+        Digitale Erfassung und Koordination von Geisternetzen<br>
+        zur Unterstützung von Bergungsteams.
+    </p>
+
+    <div class="actions">
+        <a href="/nets/new" class="btn btn-primary">Netz melden</a>
+        <a href="/nets/open" class="btn btn-secondary">Offene Netze</a>
+    </div>
+</div>
+
+</body>
+</html>

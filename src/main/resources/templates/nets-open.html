@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Offene Netze</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<section class="page">
+    <div class="page-header">
+        <h1>Offene Netze</h1>
+        <a href="/" class="link">← Zur Übersicht</a>
+    </div>
+
+    <div class="grid">
+        <a th:each="net : ${nets}"
+           th:href="@{/nets/{id}(id=${net.id})}"
+           class="net-card">
+
+            <div class="net-card-top">
+                <span class="net-id">Netz #<span th:text="${net.id}"></span></span>
+                <span class="status-pill"
+                      th:classappend="' ' + ${net.status}"
+                      th:text="${net.status}">
+                </span>
+            </div>
+
+            <div class="net-card-body">
+                <div>
+                    <small>Latitude</small>
+                    <strong th:text="${net.latitude}"></strong>
+                </div>
+                <div>
+                    <small>Longitude</small>
+                    <strong th:text="${net.longitude}"></strong>
+                </div>
+            </div>
+        </a>
+    </div>
+</section>
+
+</body>
+</html>

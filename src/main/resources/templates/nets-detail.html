@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Geisternetz Details</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<section class="page narrow">
+
+    <div class="page-header">
+        <h1>Netz #<span th:text="${net.id}"></span></h1>
+        <a href="/nets/open" class="link">← Zurück</a>
+    </div>
+
+    <!-- NETZ INFOS -->
+    <div class="card">
+        <div class="detail-grid">
+
+            <div>
+                <small>Status</small><br>
+                <span class="status-pill"
+                      th:classappend="' ' + ${net.status}"
+                      th:text="${net.status}">
+                </span>
+            </div>
+
+            <div>
+                <small>Breitengrad</small><br>
+                <strong th:text="${net.latitude}"></strong>
+            </div>
+
+            <div>
+                <small>Längengrad</small><br>
+                <strong th:text="${net.longitude}"></strong>
+            </div>
+
+            <div>
+                <small>Größe (m²)</small><br>
+                <strong th:text="${net.estimatedSize}"></strong>
+            </div>
+
+            <div>
+                <small>Bergende Person</small><br>
+                <strong th:if="${net.rescuer != null}"
+                        th:text="${net.rescuer.name}">
+                </strong>
+                <span th:if="${net.rescuer == null}">—</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BERGUNG ÜBERNEHMEN -->
+    <div class="card"
+         th:if="${net.rescuer == null and net.status.name() == 'REPORTED'}">
+
+        <h2>Bergung übernehmen</h2>
+
+        <form th:action="@{'/nets/' + ${net.id} + '/take'}"
+              th:object="${takeForm}"
+              method="post"
+              class="modern-form">
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" th:field="*{name}">
+            </div>
+
+            <div class="field">
+                <label>Telefon</label>
+                <input type="text" th:field="*{phone}">
+            </div>
+
+            <button class="btn btn-primary full">
+                Bergung übernehmen
+            </button>
+        </form>
+    </div>
+
+    <!-- ALS GEBORGEN MARKIEREN -->
+    <div class="card success"
+         th:if="${net.rescuer != null and net.status.name() == 'SCHEDULED'}">
+
+        <h2>Bergung abschließen</h2>
+
+        <p>
+            Dieses Netz wird aktuell von
+            <strong th:text="${net.rescuer.name}"></strong>
+            geborgen.
+        </p>
+
+        <form th:action="@{'/nets/' + ${net.id} + '/recovered'}"
+              method="post">
+
+            <button class="btn btn-success full">
+                Als geborgen markieren
+            </button>
+        </form>
+    </div>
+
+    <!-- INFO: BEREITS GEBORGEN -->
+    <div class="card"
+         th:if="${net.status.name() == 'RECOVERED'}">
+
+        <h2>Netz geborgen</h2>
+        <p>
+            Dieses Geisternetz wurde erfolgreich als
+            <strong>geborgen</strong> markiert.
+        </p>
+    </div>
+
+    <!-- VERSCHOLLEN MELDEN -->
+    <div class="card danger"
+         th:if="${net.status.name() != 'RECOVERED'}">
+
+        <h2>Als verschollen melden</h2>
+
+        <form th:action="@{'/nets/' + ${net.id} + '/missing'}"
+              th:object="${missingForm}"
+              method="post"
+              class="modern-form">
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" th:field="*{name}">
+            </div>
+
+            <div class="field">
+                <label>Telefon</label>
+                <input type="text" th:field="*{phone}">
+            </div>
+
+            <button class="btn btn-outline full">
+                Als verschollen markieren
+            </button>
+        </form>
+    </div>
+
+</section>
+
+</body>
+</html>

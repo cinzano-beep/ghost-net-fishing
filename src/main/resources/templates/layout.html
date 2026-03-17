@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="header">
+    <header>
+        <h1>Ghost Net Fishing</h1>
+        <nav>
+            <a th:href="@{/}">Start</a>
+            <a th:href="@{/nets/open}">Offene Netze</a>
+            <a th:href="@{/nets/new}">Netz melden</a>
+        </nav>
+    </header>
+</div>
+
+<div th:fragment="footer">
+    <footer>
+        <small>Prototyp – IU Fallstudie IPWA02-01</small>
+    </footer>
+</div>
+
+</body>
+</html>

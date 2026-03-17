@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Netz melden</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<section class="page narrow">
+    <div class="page-header">
+        <h1>Neues Netz melden</h1>
+        <a href="/" class="link">Abbrechen</a>
+    </div>
+
+    <form th:action="@{/nets/new}" th:object="${form}" method="post" class="modern-form">
+
+        <div class="field">
+            <label>Breitengrad</label>
+            <input type="number" step="0.0001" th:field="*{latitude}" required>
+        </div>
+
+        <div class="field">
+            <label>Längengrad</label>
+            <input type="number" step="0.0001" th:field="*{longitude}" required>
+        </div>
+
+        <div class="field">
+            <label>Geschätzte Größe (m)</label>
+            <input type="number" step="0.1" th:field="*{estimatedSize}">
+        </div>
+
+        <button class="btn btn-primary full">Netz melden</button>
+    </form>
+</section>
+
+</body>
+</html>
